@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GearGuard - Professional Maintenance</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>GearGuard: Maintenance Management</h1>
+        <nav class="view-switcher">
+            <button onclick="switchView('dashboard')">Dashboard</button>
+            <button onclick="switchView('maintenance')">Maintenance</button>
+            <button onclick="switchView('calendar-view')">Calendar</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="view-dashboard" class="page-view">
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Total Equipment</h3><p id="stat-total-equip">0</p></div>
+                <div class="stat-card yellow"><h3>Open Requests</h3><p id="stat-open-req">0</p></div>
+                <div class="stat-card green"><h3>Corrective</h3><p id="stat-corrective">0</p></div>
+                <div class="stat-card purple"><h3>Preventive</h3><p id="stat-preventive">0</p></div>
+            </div>
+            <div class="charts-container">
+                <div class="chart-box"><canvas id="statusChart"></canvas></div>
+                <div class="chart-box"><canvas id="typeChart"></canvas></div>
+            </div>
+        </section>
+
+        <section id="view-maintenance" class="page-view active">
+            <section id="request-form">
+                <h2>Create Maintenance Request</h2>
+                <form id="maintenanceForm">
+                    <div class="form-group">
+                        <label>Issue Description</label>
+                        <input type="text" id="subject" placeholder="e.g., Leaking Oil" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Equipment</label>
+                        <select id="equipmentSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Maintenance Team</label>
+                        <input type="text" id="teamName" readonly>
+                        <input type="hidden" id="teamId">
+                    </div>
+                    <div class="form-group">
+                        <label>Request Type</label>
+                        <select id="requestType">
+                            <option value="Corrective">Corrective (Breakdown)</option>
+                            <option value="Preventive">Preventive (Routine)</option>
+                        </select>
+                    </div>
+                    <div class="scheduler-card">
+                        <div class="scheduler-item">
+                            <span class="scheduler-label">Date</span>
+                            <input type="date" id="scheduledDateOnly" required>
+                        </div>
+                        <div class="scheduler-separator"></div>
+                        <div class="scheduler-item">
+                            <span class="scheduler-label">Time</span>
+                            <input type="time" id="scheduledTimeOnly" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn">Create Request</button>
+                </form>
+            </section>
+            <section id="kanban-board">
+                <div class="kanban-container">
+                    <div class="kanban-column" id="New"><h3>New</h3><div class="cards"></div></div>
+                    <div class="kanban-column" id="In Progress"><h3>In Progress</h3><div class="cards"></div></div>
+                    <div class="kanban-column" id="Repaired"><h3>Repaired</h3><div class="cards"></div></div>
+                    <div class="kanban-column" id="Scrap"><h3>Scrap</h3><div class="cards"></div></div>
+                </div>
+            </section>
+        </section>
+
+        <section id="view-calendar-view" class="page-view">
+            <div id="calendar"></div>
+        </section>
+    </main>
+    <script src="scr.js"></script>
+</body>
+</html>

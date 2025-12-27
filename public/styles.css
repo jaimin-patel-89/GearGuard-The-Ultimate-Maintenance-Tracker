@@ -1,0 +1,339 @@
+/* Navigation Switcher */
+.view-switcher {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.view-switcher button {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    color: white;
+    padding: 8px 20px;
+    cursor: pointer;
+}
+.view-switcher button:hover { background: #00A09D; }
+
+/* View Management */
+.page-view { display: none; }
+.page-view.active { display: block; }
+
+/* Dashboard Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #00A09D;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.stat-card.yellow { border-left-color: #f1c40f; }
+.stat-card.green { border-left-color: #2ecc71; }
+.stat-card.purple { border-left-color: #9b59b6; }
+.stat-card p { font-size: 2rem; font-weight: bold; margin: 10px 0 0 0; }
+
+/* Chart Layout */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.chart-box { background: white; padding: 20px; border-radius: 10px; }
+
+/* Scheduler Card Fix */
+.scheduler-card {
+    display: flex;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    grid-column: span 1;
+}
+.scheduler-item { flex: 1; display: flex; flex-direction: column; }
+.scheduler-label { font-size: 0.8rem; color: #666; }
+
+/* Calendar Height */
+#calendar { background: white; padding: 20px; border-radius: 10px; min-height: 600px; }
+
+/* Core Layout */
+
+body {
+
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+
+    background-color: #f0f2f5;
+
+    margin: 0;
+
+    padding: 20px;
+
+    color: #333;
+
+}
+
+
+
+header {
+
+    background: linear-gradient(135deg, #714B67 0%, #5a3c52 100%);
+
+    color: white;
+
+    padding: 1.5rem;
+
+    text-align: center;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+    margin-bottom: 30px;
+
+}
+
+
+
+/* Form Styling */
+
+#request-form {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+
+}
+
+
+
+#maintenanceForm {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 20px;
+
+}
+
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+
+label {
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+    color: #666;
+
+}
+
+
+
+input, select {
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 6px;
+
+    font-size: 1rem;
+
+    background-color: #fff;
+
+    transition: border-color 0.3s;
+
+}
+
+
+
+input:focus, select:focus {
+
+    outline: none;
+
+    border-color: #00A09D;
+
+}
+
+
+
+input[readonly] {
+
+    background-color: #f8f9fa;
+
+    color: #714B67;
+
+    font-weight: bold;
+
+}
+
+
+
+button {
+
+    background-color: #00A09D;
+
+    color: white;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    align-self: flex-end;
+
+    transition: background 0.3s;
+
+}
+
+
+
+button:hover { background-color: #008a87; }
+
+
+
+/* Kanban Styling [cite: 53] */
+
+.kanban-container {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    padding-bottom: 20px;
+
+}
+
+
+
+.kanban-column {
+
+    background-color: #e9ecef;
+
+    border-radius: 10px;
+
+    min-width: 280px;
+
+    flex: 1;
+
+    min-height: 500px;
+
+}
+
+
+
+.kanban-column h3 {
+
+    text-align: center;
+
+    padding: 15px;
+
+    background: #dee2e6;
+
+    margin: 0;
+
+    border-radius: 10px 10px 0 0;
+
+    font-size: 1rem;
+
+    color: #495057;
+
+}
+
+
+
+/* Card Visual Indicators [cite: 60] */
+
+.card {
+
+    background: white;
+
+    margin: 12px;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+    border-left: 6px solid #714B67;
+
+    position: relative;
+
+    transition: transform 0.2s;
+
+}
+
+
+
+.card:hover { transform: translateY(-3px); }
+
+
+
+.card.overdue { border-left-color: #dc3545; } /* Red strip for Overdue [cite: 60] */
+
+
+
+.card-type {
+
+    font-size: 0.7rem;
+
+    text-transform: uppercase;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.corrective .card-type { color: #dc3545; }
+
+.preventive .card-type { color: #28a745; }
+
+
+
+.card strong { display: block; margin-bottom: 5px; font-size: 1rem; }
+
+.card small { color: #6c757d; display: block; font-size: 0.85rem; }
+
+.card-date {
+
+    margin-top: 10px;
+
+    font-size: 0.75rem;
+
+    color: #adb5bd;
+
+    font-style: italic;
+
+} 
